@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Tris</title>
+        <style>
+            .square {
+                width: 600px;
+                height: 600px;
+                background-color: blue;
+            }
+
+            .row {
+                height: 200px;
+                width: 100%;
+                background-color: green;
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+            }
+
+            .cell {
+                height: 200px;
+                width: 200px;
+                max-height: 200px;
+                max-width: 200px;
+                margin: 0px;
+                padding: 0px;
+                font-size: 60px;
+                font-weight: bold;
+            }
+        </style>
+
+        <script>
+            let currentSymbol = "X";
+            let trisMatrix = [
+                [null, null, null],
+                [null, null, null],
+                [null, null, null]
+            ];
+            let isGameOver = false;
+
+            function setSymbol(i, j) {
+                //Compongo l'id della cella cliccata, di cui voglio modificare il testo
+                let cellId = 'cell-' + i + '-' + j;
+                
+                //Ottengo la cella cliccata dal suo id
+                let clickedCell = document.getElementById(cellId);
+                
+                //Imposto il testo interno della cella cliccata con il simbolo corrente
+                clickedCell.innerHTML = currentSymbol;
+
+                //TODO 1: modifico la trisMatrix, aggiungendo il simbolo corrente nella cella corrispondente al pulsante cliccato
+                trisMatrix[i][j] = currentSymbol;
+                //Disabilito la cella cliccata
+                clickedCell.disabled = true;
+
+                //console.log(trisMatrix);
+                
+
+                //Vittoria: uno dei due giocatori ha fatto tris
+                check();
+                
+                //TODO 2 (serve funzione):controllo lo stato del gioco e valuto se vittoria o pareggio
+                //Pareggio: tutte le celle sono occupate e nessuno ha fatto tris
+                if(hasEmptyCells() == false && isGameOver == false) {
+                    isGameOver = true;
+                    alert("Pareggio!");
+                }
+
+                //Modifico il simbolo corrente (se era X, cambio con O e viceversa)
+                if(currentSymbol === 'X') {
+                    currentSymbol = 'O';
+                }
+                else {
+                    currentSymbol = 'X';
+                }
+            }
+
+            function hasEmptyCells() {
+                for(let i = 0; i < 3; i++) {
+                    for(let j = 0; j < 3; j++) {
+                        if(trisMatrix[i][j] == null) {
+                            return true;
+                        }
+                    }
+                }
+                return false;
+            }
+
+            function check() {
+                //Definisco le 8 possibili condizioni di vittoria
+                //Condizione di vittoria sulla prima riga
+                let cond1 = currentSymbol === trisMatrix[0][0] && trisMatrix[0][0] === trisMatrix[0][1] && trisMatrix[0][1] === trisMatrix[0][2];
+                //Condizione di vittoria sulla seconda riga
+                let cond2 = currentSymbol === trisMatrix[1][0] && trisMatrix[1][0] === trisMatrix[1][1] && trisMatrix[1][1] === trisMatrix[1][2];
+                //Condizione di vittoria sulla terza riga
+                let cond3 = currentSymbol === trisMatrix[2][0] && trisMatrix[2][0] === trisMatrix[2][1] && trisMatrix[2][1] === trisMatrix[2][2];
+                
+                //Condizione di vittoria sulla prima colonna
+                let cond4 = currentSymbol === trisMatrix[0][0] && trisMatrix[0][0] === trisMatrix[1][0] && trisMatrix[1][0] === trisMatrix[2][0];
+                //Condizione di vittoria sulla seconda colonna
+                let cond5 = currentSymbol === trisMatrix[0][1] && trisMatrix[0][1] === trisMatrix[1][1] && trisMatrix[1][1] === trisMatrix[2][1];
+                //Condizione di vittoria sulla terza colonna
+                let cond6 = currentSymbol === trisMatrix[0][2] && trisMatrix[0][2] === trisMatrix[1][2] && trisMatrix[1][2] === trisMatrix[2][2];
+
+                //Condizione di vittoria sulla prima diagonale
+                let cond7 = currentSymbol === trisMatrix[0][0] && trisMatrix[0][0] === trisMatrix[1][1] && trisMatrix[1][1] === trisMatrix[2][2];
+                //Condizione di vittoria sulla prima diagonale
+                let cond8 = currentSymbol === trisMatrix[0][2] && trisMatrix[0][2] === trisMatrix[1][1] && trisMatrix[1][1] === trisMatrix[2][0];
+                              
+                //Se una delle condizioni è vera, allora la partita termina
+                if(cond1 || cond2 || cond3 || cond4 || cond5 || cond6 || cond7 || cond8) {
+                    alert(currentSymbol + ' vince!');
+                    isGameOver = true;
+                }
+            }
+
+        </script>
+    </head>
+    <body>
+        <div class="container">
+            <div class="square">
+                <div class="row">
+                    <button id="cell-0-0" class="cell" onclick="setSymbol(0, 0)"></button>
+                    <button id="cell-0-1" class="cell" onclick="setSymbol(0, 1)"></button>
+                    <button id="cell-0-2" class="cell" onclick="setSymbol(0, 2)"></button>
+                </div>
+                <div class="row">
+                    <button id="cell-1-0" class="cell" onclick="setSymbol(1, 0)"></button>
+                    <button id="cell-1-1" class="cell" onclick="setSymbol(1, 1)"></button>
+                    <button id="cell-1-2" class="cell" onclick="setSymbol(1, 2)"></button>
+                </div>
+                <div class="row">
+                    <button id="cell-2-0" class="cell" onclick="setSymbol(2, 0)"></button>
+                    <button id="cell-2-1" class="cell" onclick="setSymbol(2, 1)"></button>
+                    <button id="cell-2-2" class="cell" onclick="setSymbol(2, 2)"></button>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
